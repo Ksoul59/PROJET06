@@ -1,0 +1,14 @@
+# Local environment files contain secrets.
+.env
+
+# Runtime data, logs and local backup files.
+*.log
+*.sql
+*.sql.gz
+*.tar.gz
+backups/
+
+# Vagrant & Ansible state.
+.vagrant/
+.ansible/
+*.retry

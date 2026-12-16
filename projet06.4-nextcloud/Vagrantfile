@@ -1,0 +1,23 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "debian/trixie64"
+  config.vm.box_version = "13.20260519.1"
+  config.vm.box_check_update = false
+  config.vm.hostname = "debian13-nextcloud"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.define "docker-lab-nextcloud" do |docker|
+    docker.vm.provider "libvirt" do |libvirt|
+      libvirt.uri = "qemu:///system"
+      libvirt.memory = 2048
+      libvirt.cpus = 1
+      libvirt.management_network_name = "dmz-lab"
+      libvirt.management_network_address = "192.168.100.0/24"
+      libvirt.management_network_mode = "nat"
+      libvirt.management_network_keep = true
+    end
+
+    docker.vm.provision "shell",
+      path: "../scripts/provision-docker.sh",
+      privileged: true
+  end
+end
